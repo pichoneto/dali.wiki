@@ -13,7 +13,7 @@
 - [API](http://interactjs.io/api/)
 
 ## SASS
-- [Integración de SASS con REact y Webpack](http://hugogiraudel.com/2015/06/18/styling-react-components-in-sass/)
+- [Integración de SASS con React y Webpack](http://hugogiraudel.com/2015/06/18/styling-react-components-in-sass/)
 
 ## React-bootstrap
 - [Documentación](https://react-bootstrap.github.io/components.html)
