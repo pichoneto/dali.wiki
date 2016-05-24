@@ -1,6 +1,6 @@
-Home
-API
-Plugins
-- BasePlugin
-- BasePluginVisor
-- Creación de plugins
+- [Home](https://github.com/pichoneto/dali/wiki)
+- [API](https://github.com/pichoneto/dali/wiki/API)
+- [Plugins](https://github.com/pichoneto/dali/wiki/Plugins)
+  - Creación de plugins
+  - BasePlugin
+  - BasePluginVisor
