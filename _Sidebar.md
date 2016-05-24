@@ -4,3 +4,4 @@
   - Creación de plugins
   - BasePlugin
   - BasePluginVisor
+- [Enlaces de interés](https://github.com/pichoneto/dali/wiki)
