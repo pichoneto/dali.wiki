@@ -8,4 +8,4 @@ Este objeto expone los métodos para trabajar con la lista de instancias de los 
 
 - **getAll**: devuelve las instancias de todos los plugins.
 
-- **add**: crea una instancia de nueva de un plugin y la añade a la lista. En todo momento sólo va a haber una instancia de un plugin, si por alguna razón este método fuera llamado dos veces para el mismo plugin, la anterior instancia es sobreescrita. Recibe como parámetros el nombre del plugin y un booleano indicando si ha habido éxito al encontrar la definición del plugin específica para el "modo visor". Si es así, usa esta para instanciar el plugin, en caso contrario usa la definición del "modo editor".
+- **add**: crea una instancia de nueva de un plugin y la añade a la lista. En todo momento sólo va a haber una instancia de un plugin; si por alguna razón este método fuera llamado dos veces para el mismo plugin, la anterior instancia es sobreescrita. Recibe como parámetro el nombre del plugin. Si encuentra la definición del plugin específica para el "modo visor", usa esta para instanciar el plugin, en caso contrario, usa la definición del "modo editor".
