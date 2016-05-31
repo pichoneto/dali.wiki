@@ -8,7 +8,7 @@ Este objeto contiene los métodos necesarios para cargar los plugins y obtener l
 Hasta aquí eran propiedades privadas. Las siguientes están accesibles.
 - **get**: dado el nombre de un plugin, devuelve su instancia.
 - **getAll**: devuelve las instancias de todos los plugins.
-- **getPluginsInCurrentView**: esta función hace una llamada a la API para obtener todos los tipos de plugin que se están utilizando en la vista actual.
+- **getPluginsInCurrentView**: esta función hace una llamada a la API para obtener todos los plugin que se están utilizando en la vista actual.
 - **loadAllAsync**: esta función crea un `Promise` por cada uno de los plugins declarados en el array **plugins** mencionado más arriba, llama a **loadPluginFile** y al finalizar añade a la lista **pluginInstancesList** la instancia del plugin creada con **pluginFactory**. Esta función devuelve una nueva `Promise` que con la lista de `Promise`s creadas anteriormente, lo que hace que todo el método sea asíncrono.
 
 ##Dali.Visor.Plugins#
