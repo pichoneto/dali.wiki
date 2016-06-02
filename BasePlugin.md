@@ -8,7 +8,7 @@ En cierto modo, `BasePlugin` se comporta como una clase estática, ya que aunque
 
 ##Estructura#
 Tiene las siguientes propiedades privadas:
-- **descendant**: es una variable que almacena la instancia del plugin que se desea para poder acceder a sus métodos. Al instanciar `BasePlugin`, queda ya guardado el tipo de plugin que se usa y se puede acceder a través de esta variable, ya que no cambia.
+- **descendant**: es una variable que almacena la definición del plugin que se desea para poder acceder a sus métodos. Al instanciar `BasePlugin`, queda ya guardado el tipo de plugin que se usa y se puede acceder a través de esta variable a la definición, ya que no cambia. En cierto modo, es un descendiente de `BasePlugin`, de ahí el nombre.
 - **state**: es una variable que almacena el estado concreto definido para el plugin. Cada vez que se llama a algún método, se actualiza si es ne cesario, ya que es gracias a esto por lo que se puede distinguir entre instancias del mismo tipo de plugin. En caso de que el plugin contuviera a otros, tiene una propiedad generada automáticamente llamada "__pluginContainerIds" que contiene información sobre los contenedores de plugins definidos en la plantilla.
 - **id**: almacena el id asignado en el núcleo al `DaliBox` que contiene a este plugin para poder saber a quién aplicar los cambios que se deseen.
 - **initialParams**: objeto que almacena una serie de parámetros iniciales que debe tener en cuenta el núcleo a la hora de crear el `DaliBox` contenedor del plugin, como por ejemplo la posición.
@@ -17,4 +17,7 @@ Tiene las siguientes propiedades privadas:
 - **assignPluginContainerIds**: método que, dado el JSON al que es convertido el HTML generado por las plantillas definidas en el plugin, modifica los `<plugin />` asignándoles los atributos correspondientes encontrados en la propiedad "__pluginContainerIds" del estado si los hubiera. La primera vez que se renderiza el plugin no es usado, pero al ser creados los `sortableContainer`s en el núcleos y asignados unos identificadores, estos se guardan en esa propiedad del estado del plugin mencionada anteriormente. Gracias a esto es por lo que al volver a renderizar el plugin, los plugins contenidos en él no son borrados.
 
 Tras esto, vienen los métodos "públicos":
-- **create**: 
+- **create**: este es el método usado en **pluginFactory** para asignar a la instancia del `Dali.Plugin` la definición del plugin que se quiere usar y guardarlo en **descendant**. Además, se asigna a sí mismo todas las funciones de **descendant** que no sean las indicadas más abajo, ya que se supone que serán funciones necesarias para el correcto funcionamiento del mismo, como controladores de eventos y funciones auxiliares.
+- **init**: es una función que inicializa el plugin llamando al método de la API **addMenuButton** que pasa como parámetro la configuración del plugin. Lo habitual es que el componente `PluginRibbon` esté escuchando el evento lanzado por **addMenuButton** ya que es el encargado de pintar los botones en la aplicación. Además, si **descendant** tiene definido su propio **init**, se ejecuta.
+- **getConfig**: este método se asegura de que el objeto de configuración del plugin está completo y que no le falta ninguna propiedad. Intenta coger los valores del **getConfig** de **descendant**, y si alguna propiedad no estuviera definida, entonces le asigna un valor por defecto. Estas propiedades son:
+ - **name**: 
