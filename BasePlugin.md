@@ -2,9 +2,9 @@
 El archivo BasePlugin.js contiene la definición de `Dali.Plugin`, que supone una capa de abstracción sobre los plugins para facilitar al desarrollador su creación. Es por esto que el archivo se llama de este modo, porque es una especie de base para los plugins, y a partir de ahora, cuando se quiera hacer referencia a `Dali.Plugin`, se hará indistintamente de este modo o usando `BasePlugin`.
 
 ##Funcionalidad#
-La razón de la necesidad de esta "clase" es porque a la hora de definir la funcionalidad que se desea en un plugin, se detectaron patrones en el código que eran repetidos muy a menudo o llamadas a funciones con parámetros que hacían que el código fuera un poco confuso y oscuro. Por esto, se decidió mover todo lo común de los plugins a `BasePlugin`, para simplificar el proceso de creación de plugins.
+La razón de la necesidad de esta "clase" es porque a la hora de definir la funcionalidad que se desea en un plugin, se detectaron patrones en el código que eran repetidos muy a menudo o llamadas a funciones con parámetros que hacían que el código fuera un poco confuso. Por esto, se decidió mover todo lo común de los plugins a `BasePlugin`, para simplificar el proceso de creación de plugins.
 
-En cierto modo, `BasePlugin` se comporta como una clase estática, ya que aunque se instancie para cada uno de los plugins, estas son indistinguibles dentro de un mismo tipo de plugin. Es por esto que `BasePlugin` necesita tener cierta información sobre la instancia con la que está trabajando en concreto, para poder aplicar los cambios necesarios usando las funciones definidas y luego reenviárselos al núcleo de la aplicación.
+En cierto modo, `BasePlugin` se comporta como una clase estática, ya que aunque se instancie para cada uno de los plugins, estas instancias son indistinguibles dentro de un mismo tipo de plugin. Es por esto que `BasePlugin` necesita tener cierta información sobre la instancia con la que está trabajando en concreto, para poder aplicar los cambios necesarios usando las funciones definidas y luego reenviárselos al núcleo de la aplicación.
 
 ##Estructura#
 Tiene las siguientes propiedades privadas:
@@ -17,3 +17,4 @@ Tiene las siguientes propiedades privadas:
 - **assignPluginContainerIds**: método que, dado el JSON al que es convertido el HTML generado por las plantillas definidas en el plugin, modifica los `<plugin />` asignándoles los atributos correspondientes encontrados en la propiedad "__pluginContainerIds" del estado si los hubiera. La primera vez que se renderiza el plugin no es usado, pero al ser creados los `sortableContainer`s en el núcleos y asignados unos identificadores, estos se guardan en esa propiedad del estado del plugin mencionada anteriormente. Gracias a esto es por lo que al volver a renderizar el plugin, los plugins contenidos en él no son borrados.
 
 Tras esto, vienen los métodos "públicos":
+- **create**: 
