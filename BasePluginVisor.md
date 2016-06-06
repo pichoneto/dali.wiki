@@ -14,7 +14,9 @@ Además, hay que tener en cuenta que el comportamiento requerido para el visor e
 - **callExtraFunction**: se encarga de invocar a las funciones "extra" registradas en el plugin dado su alias.
 
 Una vez explicadas las propiedades públicas, se explicará la única propiedad privada, que es la función **parseJson**.
-- **parseJson**: esta función va recorriendo recursivamente el JSON generado para tratarlo siguiendo una serie de instrucciones y puede recibir tres o cuatro parámetros, el JSON, el estado, si se ha usado la definición del visor o la del editor y el nombre del plugin (este es el opcional y sólo se proporciona desde **render**, no desde **export**).  Primero, si detecta que un elemento es padre de un `<plugin />` calcula la altura que debe tener según lo que esté guardado en el estado en la propiedad "__pluginContainerIds" y asigna al hijo el atributo "data-plugin-height" que necesitará en un futuro. 
+- **parseJson**: esta función va recorriendo recursivamente el JSON generado para tratarlo siguiendo una serie de instrucciones y puede recibir tres o cuatro parámetros, el JSON, el estado, si se ha usado la definición del visor o la del editor y el nombre del plugin (este es el opcional y sólo se proporciona desde **render**, no desde **export**).  
+ 
+ Primero, si detecta que un elemento es padre de un `<plugin />` calcula la altura que debe tener según lo que esté guardado en el estado en la propiedad "__pluginContainerIds" y asigna al hijo el atributo "data-plugin-height" que necesitará en un futuro. 
 
  A continuación, si el elemento que se está inspeccionando en ese momento tiene un atributo que contiene la clave _$dali$_ entonces es porque se está llamando a una función auxiliar, por lo que esta debe aparecer en las **props** de React si se quiere poder invocar, así que se obtiene el nombre de la función y se añade una referencia a ella a los atributos del objeto JSON. Esto es así porque posteriormente, al renderizar en React estos elementos, todos los atributos serán tratados como **props** de React. Recordemos que en **export** las claves _$dali$_ han sido borradas, por lo que esto sólo pasará al llamarse a **render**.
 
