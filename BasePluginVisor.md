@@ -1,1 +1,13 @@
-a
+##Funcionalidad#
+Este objeto básicamente funciona igual que `BasePlugin` excepto que está diseñado para que sea usado por el visor y el exportador, así que mucha de la funcionalidad que incluye `BasePlugin` no es necesaria aquí. La principal diferencia es que tiene sólo tres métodos públicos (dos de ellos para renderizar) y uno privado para procesar el JSON que es algo más complejo que el usado en `BasePlugin`. A continuación, serán explicados en más detalle.
+
+##Estructura#
+Al crear las instancias de `BasePluginVisor` como se explica en [`Dali.Visor.Plugins`](https://github.com/pichoneto/dali/wiki/Plugins#dalivisorplugins), estas reciben un parámetro que es la instancia de la definición del plugin guardada en `Dali.Visor.Plugins`, y si no existiera, en `Dali.Plugins`. Este parámetro es llamado también **descendant**, como en `BasePlugin` y del mismo modo, se añaden al objeto devuelto por `BasePluginVisor` todas las funciones que no sean las obligatorias ('init' 'getConfig' 'getToolbar' 'getSections' 'getInitialState' 'handleToolbar' 'getConfigTemplate' 'getRenderTemplate'). De esta manera, las funciones auxiliares definidas en el plugin serán accesibles.
+
+Además, hay que tener en cuenta que el comportamiento requerido para el visor es distinto que para el exportador, ya que el visor estará creado usando React como el núcleo mientras que el exportador ha de ser Javascript y HTML puro.
+- **export**: este método es el usado por el exportador y recibe tres parámetros, el estado del plugin (que se almacena en el núcleo), su nombre y si tiene hijos. Esta última distinción se hace porque en caso de no tenerlos, se puede devolver el HTML generado por la plantilla con un pequeño tratamiento, mientras que en caso contrario, es necesario hacer más cosas.
+
+ Lo primero que se hace es instanciar la definición del plugin (según cuál esté definida) ya que las almacenadas hasta este momento son instancias de `BasePlugin` o `BasePluginVisor` y no tienen acceso a las plantillas de los plugins y se guarda en una variable si se ha usado la definición del visor o no. 
+
+ Tras esto, se obtiene la plantilla definida en el plugin si la hubiera (los plugins basados en texto no tienen por qué definirla, en este caso se obtiene la propiedad **__text** almacenada en el estado) y se eliminan todas las ocurrencias de  la clave _$dali$_ (necesaria para el correcto funcionamiento de las funciones auxiliares en el visor) y las de la propiedad de CSS _pointer-events: none_. Tras esto, se crea una etiqueta de `<script>` en la que irán incluidas todas las funciones auxiliares definidas excepto las obligatorias consiguiendo así un encapsulamiento de las mismas y por último, si no tiene hijos se devuelve el resultado de lo hecho hasta ahora y si los tuviera, se transforma a JSON, se procesa como se explicará más adelante y se devuelve ese resultado.
+- **render**: 
