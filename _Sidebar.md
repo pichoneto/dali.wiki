@@ -4,7 +4,7 @@
  - Acciones
  - Reducers
 - React
- - Breve descripción de los componentes
+ - Componentes
 - [API](https://github.com/pichoneto/dali/wiki/API)
 - [Plugins](https://github.com/pichoneto/dali/wiki/Plugins)
   - [Creación de plugins](https://github.com/pichoneto/dali/wiki/Creaci%C3%B3n-de-plugins)
