@@ -1,7 +1,7 @@
 ##Contenedores de plugins#
 Si en cualquier momento se desea que un plugin pueda alojar a otros plugins, lo único que hay que hacer es añadir en la plantilla una etiqueta de `<plugin />`. Esta etiqueta debe estar contenida en un elemento y ser su único descendiente (la forma más sencilla de hacer esto es crear un `<div>` que tenga las propiedades deseadas (color, tamaño, etc.) y hacer que contenga la etiqueta `<plugin />`). 
 
-Además, el `<plugin />` debe tener un atributo llamado "plugin-data-key" que tendrá como valor una clave única dentro del conjunto de `<plugin />`s que contenga la plantilla, para poder ser identificado correctamente y asignarle su contenido. Si se definiera también una plantilla para el visor, las claves han de ser iguales para poder mostrar el contenido creado en el editor.
+Además, el `<plugin />` debe tener un atributo llamado _"plugin-data-key"_ que tendrá como valor una clave única dentro del conjunto de `<plugin />`s que contenga la plantilla, para poder ser identificado correctamente y asignarle su contenido. Si se definiera también una plantilla para el visor, las claves han de ser iguales para poder mostrar el contenido creado en el editor.
 
 A continuación se listarán el resto de atributos que pueden definirse para configurar un contenedor de plugins:
 - _"plugin-data-resizable"_: si se incluye este atributo (no hace falta darle un valor), entonces se activará el redimensionado del mismo.
