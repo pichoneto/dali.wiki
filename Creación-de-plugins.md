@@ -8,8 +8,10 @@ A continuación se listarán el resto de atributos que pueden definirse para con
 - _"plugin-data-initialHeight"_: el valor de este atributo indica el tamaño inicial que se desea que tenga el contenedor de plugins. Puede darse en cualquier unidad, ya sea relativa o absoluta. La forma de determinar el tamaño se realiza del siguiente modo:
  - Si tiene el atributo _"plugin-data-height"_, se usa su valor. En caso de no tenerlo, se crea y se le da el valor calculado a continuación.
  - Si tiene definido el atributo _"plugin-data-initialHeight"_, se usa su valor. Si no, continúa.
- - Si tiene definido el atributo _"plugin-data-resizable"_, se da el valor definido en la constante **SORTABLE_CONTAINER_INITIAL_HEIGHT** (150 píxeles). Si no, se le asigna el total de la altura del padre (100%). Tras esto, la altura queda guardada en _"plugin-data-height"_ y posteriormente en el estado del plugin.
+ - Si tiene definido el atributo _"plugin-data-resizable"_, se le da el valor 150 (píxeles). Si no, se le asigna el total de la altura del padre (100%). Tras esto, la altura queda guardada en _"plugin-data-height"_ y posteriormente en el estado del plugin.
 - _"plugin-data-default"_: el valor de este atributo es una lista de nombres de plugins separados por espacios que se quiera añadir al contenedor según se cree.
 
 ##Mejoras futuras#
 Permitir que con el atributo _"plugin-data-default"_ se indique no sólo los nombres de los plugins que se quieran crear automáticamente en un contenedor, si no también su número, posición y estado inicial.
+
+Reemplazar el valor de 150 píxeles por el de una constante definida en un fichero aparte.
