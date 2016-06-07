@@ -1,5 +1,5 @@
 - [Home](https://github.com/pichoneto/dali/wiki)
-- Redux
+- [Redux](https://github.com/pichoneto/dali/wiki/Redux)
  - Estado de la aplicación
  - Acciones
  - Reducers
