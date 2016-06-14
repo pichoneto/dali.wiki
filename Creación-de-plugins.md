@@ -111,4 +111,53 @@ Un ejemplo de getConfig sería el siguiente:
 //---
 ```
 
+Después configuraremos la toolbar, esta toolbar es la que nos permite hacer todos los cambios necesarios, en edición, sobre el plugin. Antes de disponernos a generar una toolbar debemos entender de que partes se compone.
+
+ * <b>Tabs:</b>  Son cada una de las pestañas que podemos encontrar en la toolbar. Dentro de la pestaña podemos encontrar varios acordeones que son como subpestañas y dentro de los acordeones puede haber sub-acordeones o botones/inputs.
+
+ * <b>Accordions:</b> Son cada una de las subcategorias, si se encuentran dentro de una pestaña con acordeones principales, si en cambio se encuentran dentro de otro acordeón son subacordeones.
+
+ * <b>Inputs/Buttons:</b> Se encuetran dentro de los acordeones o junto a subacordeones y nos permiten cambiar los parámetros de nuestro plugin.
+
+Un esqueleto posible de la toolbar sería:
+
+```
+getToolbar: function(){
+            let toolbar = {
+                main: {
+		__name: “NombrePestaña”,
+		accordions : {
+			Acordeon1:{
+			__name: “NombreDelAcordeon1”,
+			accordions: {
+				subAcordion1: {
+					__name: “subAcordeon1”,
+					buttons: {
+						//AQUI VA LA LISTA DE BOTONES
+					},
+				},
+                                subAcordion2: {
+					__name: “subAcordeon2”,
+					buttons: {
+						AQUI VA LA LISTA DE BOTONES
+					},
+				}
+			},
+			buttons: {
+				//ESTO es otra lista de botones
+			}
+		}
+	},
+	otraTab: {
+		__name: “nombreOtraTab,
+		accordions: {
+		//---
+		},
+                buttons: {
+
+                }
+        }
+    }
+}
+```
 
