@@ -331,7 +331,7 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
 ```
 
 - Todo está englobado en el objeto _present_ porque cuando la aplicación se está ejecutando, en realidad se guarda el estado actual, el pasado, el futuro y el historial de acciones, para poder deshacerlas y rehacerlas.
-- _boxesById_: diccionario que contiene todas los `DaliBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
+- _boxesById_ es un diccionario que contiene todas los `DaliBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
  - _id_: si se trata de un `DaliBox`, el identificador empieza por "bo-", si es un `DaliBoxSortable`, por "bs-".
  - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `DaliBox`.
  - _container_: el identificador del contenedor. Si es hijo de un `DaliBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `DaliBox` padre.
@@ -339,3 +339,14 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
  - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `DaliBox` actual. Estos tienen un array de identificadores (esta vez de `DaliBox`), altura y distribución de filas y columnas del `SortableContainer`.
  - _content_: JSON que describe el HTML de la plantilla del plugin.
  - _text_: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
+- _boxSelected_ almacena el identificador del `DaliBox` seleccionado o -1 si no hay ninguno.
+- _boxes_ es un array con todos los identificadores de todos los `DaliBox` en el curso.
+- _navItemsIds_ es un array con todos los identificadores de todas las vistas (páginas y secciones) del curso.
+- _navItemsById_ es un diccionario que contiene todas las vistas usando su identificador como clave (se usa "se-" para las secciones y "pa-" para las páginas). Es de destacar que siempre existe una vista fantasma con identificador 0 que es el padre del resto.
+- _toolbarsById_ es un diccionario con todas las barras de herramientas de los `DaliBox`, usando como clave el identificador del `DaliBox` correspondiente. Las siguientes propiedades son especialmente relevantes:
+ - _controls_: contiene la definición de los botones de la barra de herramientas tal y como se especifique en el plugin. Además, aparecen una serie de botones de manera automática, como pueden ser los controles de altura y anchura cuando el `DaliBox` está dentro de un `SortableContainer` o una caja de texto para especificar el alias.
+ - _config_: almacena la configuración del plugin.
+ - _state_: almacena el estado del plugin.
+
+##Mejoras futuras#
+Eliminar las propiedades del estado que ya no se usen o que sean redundantes
