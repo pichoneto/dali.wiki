@@ -44,5 +44,43 @@ Dali.Plugins=(function(){
 
         'Añadimos el nombre del plugin'
     ];
-….
+…
+```
+
+En este momento deberíamos de tener nuestro entorno preparado para empezar a crear el plugin.
+
+##Preparación del esqueleto:#
+Tras preparar el entorno la siguiente tarea que debemos realizar es colocar el esqueleto base de nuestro plugin para más tarde ir rellenandolo.
+
+###Preparación del esqueleto para el editor#
+```
+Dali.Plugins[“NombrePlugin”] = function (base){
+	return{
+		getConfig: function(){
+		},
+		getToolbar: function(){
+		},
+getInitialState: function(){
+		},
+getRenderTemplate: function(state){
+		},
+handleToolbar: function(name,value){
+},
+funciones: function(event,element,parent){
+}
+}
+}
+```
+
+###Preparación del esqueleto para el visor#
+```
+Dali.Visor.Plugins[“NombrePlugin”] = function(){
+return{
+getRenderTemplate: function(state){
+},
+funciones: function(event,element,parent){
+}
+}
+}
+```
 
