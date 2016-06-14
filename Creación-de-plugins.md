@@ -194,6 +194,7 @@ Podemos usar los siguientes tipos de Input/Button.
 
  * type: <b>'color',</b> permite elegir un color de manera escrita o mediante una paleta
   * value : valor inicial en hexadecimal #FFFFFF
+
  * type: <b>'text',</b> permite introducir un texto su parametro es:
   * value : que será el valor que tenga inicialmente
 
