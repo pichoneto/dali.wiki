@@ -29,4 +29,20 @@ Antes de ponernos a crear nuestro plugin es necesario preparar la estructura de 
       <b>~/dali/dist/plugins/NombreDeLaCarpeta/nombrePlugin.js</b>.  
       <b>~/dali/dist/plugins/NombreDeLaCarpeta/visor/nombrePlugin.js</b>.  
 
+4. Lo siguiente que debemos hacer es comunicar a DALI que va a haber un nuevo plugin, para ello debemos iremos al fichero de <b>~/dist/lib/plugin.js</b>
+
+```
+#~/dist/lib/plugins.js
+Dali.Plugins=(function(){
+   var pluginInstancesList = {};
+    var plugins = [
+        'pluginA',
+        'pluginB',
+        'pluginC',
+
+        ...
+
+        'Añadimos el nombre del plugin'
+    ];
+….
 
