@@ -181,10 +181,20 @@ Podemos usar los siguientes tipos de Input/Button.
   * max: valor máximo que puede alcanzar
   * max: valor mínimo que puede alcanzar
 
- * type: <b>'checkbox',</b>
- * type: <b>'radio',</b>
- * type: <b>'select',</b>
- * type: <b>'color',</b>
- * type: <b>'text',</b>
+ * type: <b>'checkbox',</b> lo usaremos para determinar si algo es verdadero o falso, sus parámetros son:
+  * value : que será el valor inicial con el que se presente puede ser unchecked o checked
+
+ * type: <b>'radio',</b> son ‘radio Buttons’ nos permitirá escoger una opción entre varias posibles sus parámetros posibles son:
+  * value : que será la opción inicial
+  * Options : que es un array en el que irán todas las opciones posibles
+
+ * type: <b>'select',</b> tiene un comportamiento parecido al ‘radio’ pero se escoge entre una lista desplegable
+  * value : que será la opción inicial
+  * Options : que es un array en el que irán todas las opciones posibles
+
+ * type: <b>'color',</b> permite elegir un color de manera escrita o mediante una paleta
+  * value : valor inicial en hexadecimal #FFFFFF
+ * type: <b>'text',</b> permite introducir un texto su parametro es:
+  * value : que será el valor que tenga inicialmente
 
 
