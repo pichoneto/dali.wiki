@@ -161,3 +161,8 @@ getToolbar: function(){
 }
 ```
 
+Trás colocar este esqueleto vemos que lo que aporta valor son los inputs/Buttons que son los que nos van a permitir variar los plugins al interactuar con ellos. Podemos usar varios tipos siempre siguiendo esta estructura:
+
+
+
+
