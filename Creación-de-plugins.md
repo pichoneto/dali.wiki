@@ -60,27 +60,39 @@ Dali.Plugins[“NombrePlugin”] = function (base){
 		},
 		getToolbar: function(){
 		},
-getInitialState: function(){
+		getInitialState: function(){
 		},
-getRenderTemplate: function(state){
+		getRenderTemplate: function(state){
 		},
-handleToolbar: function(name,value){
-},
-funciones: function(event,element,parent){
-}
-}
+		handleToolbar: function(name,value){
+		},
+		funciones: function(event,element,parent){
+		}
+	}
 }
 ```
 
 ###Preparación del esqueleto para el visor#
 ```
 Dali.Visor.Plugins[“NombrePlugin”] = function(){
-return{
-getRenderTemplate: function(state){
-},
-funciones: function(event,element,parent){
-}
-}
+	return{
+		getRenderTemplate: function(state){
+		},
+		funciones: function(event,element,parent){
+		}
+	}
 }
 ```
+
+Una vez preparado el esqueleto debemos rellenar el plugin.
+
+##Creación del plugin#
+###Creación del plugin para el editor#
+
+Una vez que tenemos la estructura de ficheros y el esqueleto necesario para desarrollar nuesto plugin vamos a ir rellenando poco a poco cada una de las partes del mismo.
+
+Lo primero que vamos a hacer es configurar nuestro plugin, nos dirigimos a ```getConfig()``` y aquí debemos devolver un objeto en el que damos la información de  configuración de nuestro plugin.
+
+  *nombre - <b>name</b> - será el nombre con el que aparecerá nuestro plugin en la barra de plugins
+
 
