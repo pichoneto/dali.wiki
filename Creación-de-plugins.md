@@ -174,5 +174,17 @@ nombre: {
 }
 ```
 
+Podemos usar los siguientes tipos de Input/Button.
+
+ * type: <b>'number',</b> lo usaremos cuando queramos que el valor que necesitamos sea númerico, como puede ser el número de elementos. Podemos darle los siguientes atributos:
+  * value: que será el valor inicial
+  * max: valor máximo que puede alcanzar
+  * max: valor mínimo que puede alcanzar
+
+ * type: <b>'checkbox',</b>
+ * type: <b>'radio',</b>
+ * type: <b>'select',</b>
+ * type: <b>'color',</b>
+ * type: <b>'text',</b>
 
 
