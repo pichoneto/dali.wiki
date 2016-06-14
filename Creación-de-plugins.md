@@ -26,6 +26,7 @@ Antes de ponernos a crear nuestro plugin es necesario preparar la estructura de 
 2. Dentro de esta subcarpeta <NombreDelPlugin> tenemos que crear otra subcarpeta que se llame visor <b>~/dali/dist/Plugins/<NombreDelPlugin>/Visor</b>.
 3. Ahora dentro de ambas carpetas crearemos los ficheros js, uno dentro de la carpeta ~/Plugins/<NombreDelPlugin> que será el fichero correspondiente al plugin en el editor, y dentro de la carpeta del visor colocaremos el fichero correspondiente al plugin en el visor y en la exportación.
 
+4.dfds
 ···<b>~/dali/dist/plugins/NombreDeLaCarpeta/nombrePlugin.js</b>
 ···<b>~/dali/dist/plugins/NombreDeLaCarpeta/visor/nombrePlugin.js</b>.··
 
