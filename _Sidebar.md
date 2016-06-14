@@ -1,6 +1,6 @@
 - [Home](https://github.com/pichoneto/dali/wiki)
 - [Redux](https://github.com/pichoneto/dali/wiki/Redux)
- - Estado de la aplicación
+ - [Estado de la aplicación](https://github.com/pichoneto/dali/wiki/Estado-de-la-aplicaci%C3%B3n)
  - Acciones
  - Reducers
 - React
