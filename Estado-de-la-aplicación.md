@@ -329,3 +329,13 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
    }
 }
 ```
+
+- Todo está englobado en el objeto _present_ porque cuando la aplicación se está ejecutando, en realidad se guarda el estado actual, el pasado, el futuro y el historial de acciones, para poder deshacerlas y rehacerlas.
+- _boxesById_: diccionario que contiene todas los `DaliBox` usando su identificador como clave. Se puede apreciar que  cada una tiene mucha información entre la que destaca:
+ - _id_: si se trata de un `DaliBox`, el identificador empieza por "bo-", si es un `DaliBoxSortable`, por "bs-".
+ - _parent_: el identificador del padre. Puede ser tanto una vista (página o sección) como otro `DaliBox`.
+ - _container_: el identificador del contenedor. Si es hijo de un `DaliBox`, estará alojado en un `SortableContainer` y esta propiedad guarda el identificador del mismo (este `SortableContainer` y probablemente otros aparecerán como hijos del  `DaliBox` padre.
+ - _children_: array de identificadores de hijos (se refiere a `SortableContainer`, no a `DaliBox`).
+ - _sortableContainers_: diccionario que contiene la definición de todos los `SortableContainer` hijos del `DaliBox` actual. Estos tienen un array de identificadores (esta vez de `DaliBox`), altura y distribución de filas y columnas del `SortableContainer`.
+ - _content_: JSON que describe el HTML de la plantilla del plugin.
+ - _text_: variable que guarda la salida exacta del CKEditor para reestablecerla al volver a editar. Sólo se usa si el plugin ha activado la edición de texto.
