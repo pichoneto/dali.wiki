@@ -106,9 +106,7 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
             "resizable":false,
             "showTextEditor":false,
             "children":[],
-            "sortableContainers":{
-
-            }
+            "sortableContainers":{}
          }       
       },
       "boxSelected":-1,
@@ -127,9 +125,7 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
             "children":[
                "se-1465904435108"
             ],
-            "boxes":[
-
-            ],
+            "boxes":[],
             "level":0,
             "type":""
          },
@@ -157,12 +153,10 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
             "controls":{
                "main":{
                   "__name":"Main",
-                  "accordions":{
-                  }
+                  "accordions":{}
                }
             },
-            "config":{
-            },
+            "config":{},
             "showTextEditor":false,
             "isCollapsed":false
          },
@@ -317,9 +311,7 @@ A continuación, se puede observar un estado de ejemplo y tras ello, una breve d
                "borderRadius":0,
                "borderColor":"#000000",
                "thumbnailVisibility":"hidden",
-               "__pluginContainerIds":{
-
-               }
+               "__pluginContainerIds":{}
             },
             "showTextEditor":false,
             "isCollapsed":false
