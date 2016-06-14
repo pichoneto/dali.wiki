@@ -28,4 +28,7 @@ Antes de ponernos a crear nuestro plugin es necesario preparar la estructura de 
 
 ...~/dali/dist/plugins/NombreDeLaCarpeta/nombrePlugin.js.
 ...~/dali/dist/plugins/NombreDeLaCarpeta/visor/nombrePlugin.js.
+⋅⋅⋅To have a line break without a paragraph, you will need to use two trailing spaces.⋅⋅
+⋅⋅⋅Note that this line is separate, but within the same paragraph.⋅⋅
+⋅⋅⋅(This is contrary to the typical GFM line break behaviour, where trailing spaces are not required.)
 
