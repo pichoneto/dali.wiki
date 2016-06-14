@@ -40,7 +40,7 @@ Dali.Plugins=(function(){
         'pluginB',
         'pluginC',
 
-        ...
+        //---
 
         'Añadimos el nombre del plugin'
     ];
@@ -93,6 +93,22 @@ Una vez que tenemos la estructura de ficheros y el esqueleto necesario para desa
 
 Lo primero que vamos a hacer es configurar nuestro plugin, nos dirigimos a ```getConfig()``` y aquí debemos devolver un objeto en el que damos la información de  configuración de nuestro plugin.
 
- * nombre - <b>name</b> - será el nombre con el que aparecerá nuestro plugin en la barra de plugins
+ * nombre - <b>name</b> - será el nombre con el que aparecerá nuestro plugin en la barra de plugins.
+ * categoria - <b>category</b> - debemos decir a qué categoría de plugins pertenece
+ * icono - <b>icon</b> le damos el nombre del icono dentro de una biblioteca de favicons para que aparezca con esa miniatura dentro del programa.
+
+Un ejemplo de getConfig sería el siguiente:
+
+```
+//---
+      getConfig: function(){
+            return {
+                name: “NombrePlugin”,
+                category: 'text',
+                icon: 'fa-object'
+            }
+        },
+//---
+```
 
 
