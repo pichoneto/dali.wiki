@@ -26,7 +26,7 @@ Antes de ponernos a crear nuestro plugin es necesario preparar la estructura de 
 2. Dentro de esta subcarpeta <NombreDelPlugin> tenemos que crear otra subcarpeta que se llame visor. <b>~/dali/dist/Plugins/<NombreDelPlugin>/Visor</b>.
 3.Ahora dentro de ambas carpetas crearemos los ficheros js, uno dentro de la carpeta ~/Plugins/<NombreDelPlugin> que será el fichero correspondiente al plugin en el editor, y dentro de la carpeta del visor colocaremos el fichero correspondiente al plugin en el visor y en la exportación.
 
-...~/dali/dist/plugins/NombreDeLaCarpeta/nombrePlugin.js.
+..*~/dali/dist/plugins/NombreDeLaCarpeta/nombrePlugin.js.
 ...~/dali/dist/plugins/NombreDeLaCarpeta/visor/nombrePlugin.js.
 ⋅⋅⋅To have a line break without a paragraph, you will need to use two trailing spaces.⋅⋅
 ⋅⋅⋅Note that this line is separate, but within the same paragraph.⋅⋅
