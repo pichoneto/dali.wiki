@@ -15,3 +15,12 @@ A continuación se listarán el resto de atributos que pueden definirse para con
 Permitir que con el atributo _"plugin-data-default"_ se indique no sólo los nombres de los plugins que se quieran crear automáticamente en un contenedor, si no también su número, posición y estado inicial.
 
 Reemplazar el valor de 150 píxeles por el de una constante definida en un fichero aparte.
+
+#Manual para la creación de un plugin#
+
+##Preparación del entorno#
+
+Antes de ponernos a crear nuestro plugin es necesario preparar la estructura de ficheros para que el plugin se cargue y funcione correctamente.
+
+1.Lo primero que debemos hacer es crear una carpeta dentro del directorio <b>~/dali/dist/Plugins/<NombreDelPlugin></b>.
+
