@@ -93,6 +93,6 @@ Una vez que tenemos la estructura de ficheros y el esqueleto necesario para desa
 
 Lo primero que vamos a hacer es configurar nuestro plugin, nos dirigimos a ```getConfig()``` y aquí debemos devolver un objeto en el que damos la información de  configuración de nuestro plugin.
 
-  *nombre - <b>name</b> - será el nombre con el que aparecerá nuestro plugin en la barra de plugins
+*nombre - <b>name</b> - será el nombre con el que aparecerá nuestro plugin en la barra de plugins
 
 
