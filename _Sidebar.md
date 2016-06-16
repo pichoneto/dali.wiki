@@ -2,7 +2,7 @@
 - [Redux](https://github.com/pichoneto/dali/wiki/Redux)
  - [Estado de la aplicación](https://github.com/pichoneto/dali/wiki/Estado-de-la-aplicaci%C3%B3n)
  - [Acciones](https://github.com/pichoneto/dali/wiki/Acciones)
- - Reducers
+ - [Reductores](https://github.com/pichoneto/dali/wiki/Reductores)
 - React
  - Componentes
 - [API](https://github.com/pichoneto/dali/wiki/API)
