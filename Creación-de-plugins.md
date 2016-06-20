@@ -52,7 +52,7 @@ Dali.Plugins=(function(){
 En este momento deberíamos de tener nuestro entorno preparado para empezar a crear el plugin.
 
 ##Preparación del esqueleto:#
-Tras preparar el entorno la siguiente tarea que debemos realizar es colocar el esqueleto base de nuestro plugin para más tarde ir rellenandolo.
+Tras preparar el entorno la siguiente tarea que debemos realizar es colocar el esqueleto base de nuestro plugin para más tarde ir rellenandolo. A lo largo del manual se irá explicando para qué sirve y qué debe ir dentro de cada función.
 
 ###Preparación del esqueleto para el editor#
 ```
