@@ -91,7 +91,7 @@ Una vez preparado el esqueleto debemos rellenar el plugin.
 ##Creación del plugin#
 ###Creación del plugin para el editor#
 
-Una vez que tenemos la estructura de ficheros y el esqueleto necesario para desarrollar nuesto plugin vamos a ir rellenando poco a poco cada una de las partes del mismo.
+Una vez que tenemos la estructura de ficheros y el esqueleto necesario para desarrollar nuestro plugin vamos a ir rellenando poco a poco cada una de las partes del mismo.
 
 Lo primero que vamos a hacer es configurar nuestro plugin, nos dirigimos a ```getConfig()``` y aquí debemos devolver un objeto en el que damos la información de  configuración de nuestro plugin.
 
