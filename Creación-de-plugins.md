@@ -20,16 +20,18 @@ Reemplazar el valor de 150 píxeles por el de una constante definida en un fiche
 
 ##Preparación del entorno#
 
-Antes de ponernos a crear nuestro plugin es necesario preparar la estructura de ficheros para que el plugin se cargue y funcione correctamente.
+Antes de ponernos a programar nuestro plugin debemos crear las carpetas y los ficheros necesarios para ello:
 
-1. Lo primero que debemos hacer es crear una carpeta dentro del directorio <b>~/dali/dist/Plugins/<NombreDelPlugin></b>
-2. Dentro de esta subcarpeta <NombreDelPlugin> tenemos que crear otra subcarpeta que se llame visor <b>~/dali/dist/Plugins/<NombreDelPlugin>/Visor</b>
-3. Ahora dentro de ambas carpetas crearemos los ficheros js, uno dentro de la carpeta ~/Plugins/<NombreDelPlugin> que será el fichero correspondiente al plugin en el editor, y dentro de la carpeta del visor colocaremos el fichero correspondiente al plugin en el visor y en la exportación.
+1. Creamos una carpeta con el nombre del Plugin en el siguiente directorio:
+<b>~/dali/dist/Plugins/<NombreDelPlugin></b>
+2. Dentro de esta carpeta <NombreDelPlugin> tenemos que crear  otra subcarpeta que se llame visor en ella irá el fichero correspondiente al plugin para su visualización en el previsualizador y en exportación.
+ <b>~/dali/dist/Plugins/<NombreDelPlugin>/Visor</b>
+3. Dentro de ambas carpetas debemos crear dos ficheros de igual nombre, uno en cada una,  uno servirá para el plugin en edición y otro para el visor.
 
       <b>~/dali/dist/plugins/NombreDeLaCarpeta/nombrePlugin.js</b>.  
       <b>~/dali/dist/plugins/NombreDeLaCarpeta/visor/nombrePlugin.js</b>.  
 
-4. Lo siguiente que debemos hacer es comunicar a DALI que va a haber un nuevo plugin, para ello debemos iremos al fichero de <b>~/dist/lib/plugin.js</b>
+4. Después de crear los directorios y ficheros para nuestro plugin debemos decir a DALI que va a tener un nuevo plugin, Para ello vamos al fichero de <b>~/dist/lib/plugin.js</b>. y añadimos una línea con el nombre del plugin. 
 
 ```
 #~/dist/lib/plugins.js
