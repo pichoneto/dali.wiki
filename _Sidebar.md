@@ -1,10 +1,10 @@
 - [Home](https://github.com/pichoneto/dali/wiki)
+- [React](https://github.com/pichoneto/dali/wiki/React)
+ - Componentes
 - [Redux](https://github.com/pichoneto/dali/wiki/Redux)
  - [Estado de la aplicación](https://github.com/pichoneto/dali/wiki/Estado-de-la-aplicaci%C3%B3n)
  - [Acciones](https://github.com/pichoneto/dali/wiki/Acciones)
  - [Reductores](https://github.com/pichoneto/dali/wiki/Reductores)
-- [React](https://github.com/pichoneto/dali/wiki/React)
- - Componentes
 - [API](https://github.com/pichoneto/dali/wiki/API)
 - [Plugins](https://github.com/pichoneto/dali/wiki/Plugins)
   - [Creación de plugins](https://github.com/pichoneto/dali/wiki/Creaci%C3%B3n-de-plugins)
