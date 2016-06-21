@@ -19,3 +19,6 @@ Toda la arquitectura de Redux gira en torno a un almacén ("store" en inglés) q
 Además, se hace una distinción entre componentes "tontos" y "listos". Los componentes "tontos" son aquellos que simplemente generan una vista en función del estado que reciben, sin preocuparse por nada más. Los componentes "listos" son aquellos que tienen acceso al almacén y por tanto pueden acceder al estado y despachar acciones, con lo que suelen actuar como contenedores de componentes "tontos".
 
 Como se ve, esta arquitectura hace que la integración con React sea muy sencilla debido al mecanismo de *props* (propiedades) que tiene implementado, ya que desde un componente "listo" se pueden pasar a los componentes hijos "tontos" sólo las partes del estado que sean relevantes. Cuando se desea que un componente "tonto" despache una acción como consecuencia de una interacción (como pulsar un botón), la forma de proceder es que el ancestro "listo" más cercano implemente un método que despache esa acción y vaya pasando como propiedad de hijo en hijo ese método.
+
+##Mejoras futuras#
+Si procediera, crear más componentes "listos" (ahora sólo existe uno) para desacoplar un poco el comportamiento de los componentes y reducir su complejidad.
