@@ -3,7 +3,7 @@
  - [Estado de la aplicación](https://github.com/pichoneto/dali/wiki/Estado-de-la-aplicaci%C3%B3n)
  - [Acciones](https://github.com/pichoneto/dali/wiki/Acciones)
  - [Reductores](https://github.com/pichoneto/dali/wiki/Reductores)
-- React
+- [React](https://github.com/pichoneto/dali/wiki/React)
  - Componentes
 - [API](https://github.com/pichoneto/dali/wiki/API)
 - [Plugins](https://github.com/pichoneto/dali/wiki/Plugins)
