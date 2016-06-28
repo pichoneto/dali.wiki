@@ -1,6 +1,6 @@
 - [Home](https://github.com/pichoneto/dali/wiki)
 - [React](https://github.com/pichoneto/dali/wiki/React)
- - Componentes
+ - [Componentes](https://github.com/pichoneto/dali/wiki/Componentes)
 - [Redux](https://github.com/pichoneto/dali/wiki/Redux)
  - [Estado de la aplicación](https://github.com/pichoneto/dali/wiki/Estado-de-la-aplicaci%C3%B3n)
  - [Acciones](https://github.com/pichoneto/dali/wiki/Acciones)
