@@ -151,7 +151,7 @@ getToolbar: function(){
 		}
 	},
 	otraTab: {
-		__name: “nombreOtraTab,
+		__name: "nombreOtraTab",
 		accordions: {
 		//---
 		},
