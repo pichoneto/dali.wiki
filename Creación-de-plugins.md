@@ -23,7 +23,7 @@ Permitir que con el atributo _"plugin-data-default"_ se indique no sólo los nom
 Antes de ponernos a programar nuestro plugin debemos crear las carpetas y los ficheros necesarios para ello:
 
 1. Creamos una carpeta con el nombre del Plugin en el siguiente directorio:
-<b>~/dali/plugins/<NombreDelPlugin></b>
+**~/dali/plugins/<NombreDelPlugin>**
 2. Dentro de esta carpeta <NombreDelPlugin> podemos crear más carpetas, en función de lo que queramos que haga.
  - La carpeta _visor_ sirve para almacenar el comportamiento del plugin cuando se está visualizando, ya sea previsualizando o exportando el curso.
  - La carpeta _locales_ almacenará los archivos de traducción.
@@ -31,13 +31,13 @@ Antes de ponernos a programar nuestro plugin debemos crear las carpetas y los fi
  - El archivo _package.json_ definirá las dependencias que tenga de librerías externas, ya sea de paquetes npm como de librerías específicas descargadas dentro del proyecto.
 3. Para definir el comportamiento del plugin, crearemos un archivo JavaScript con el mismo nombre que el del plugin <NombreDelPlugin>, tanto al nivel general como dentro de la carpeta visor (si queremos que el plugin tenga ese comportamiento).
 
-_Estructura típica de un plugin_
-<b>~/dali/plugins/<NombreDelPlugin>/<NombreDelPlugin>.js</b>
-<b>~/dali/plugins/<NombreDelPlugin>/visor/<NombreDelPlugin>.js</b>
-<b>~/dali/plugins/<NombreDelPlugin>/locales/es.js</b>
-<b>~/dali/plugins/<NombreDelPlugin>/locales/en.js</b>
+_Estructura típica de un plugin_<br/>
+**~/dali/plugins/NombreDelPlugin/<NombreDelPlugin>.js**<br/>
+**~/dali/plugins/NombreDelPlugin/visor/<NombreDelPlugin>.js**<br/>
+**~/dali/plugins/NombreDelPlugin/locales/es.js**<br/>
+**~/dali/plugins/NombreDelPlugin/locales/en.js**<br/>
 
-4. Después de crear los directorios y ficheros para nuestro plugin debemos decir a DALI que va a tener un nuevo plugin, Para ello vamos al fichero de <b>~/core/config.es6</b>. y añadimos una línea con el nombre del plugin en el apartado _pluginList_ (todas las líneas deben estar separadas por comas excepto la última)
+4. Después de crear los directorios y ficheros para nuestro plugin debemos decir a DALI que va a tener un nuevo plugin, Para ello vamos al fichero de **~/core/config.es6**. y añadimos una línea con el nombre del plugin en el apartado _pluginList_ (todas las líneas deben estar separadas por comas excepto la última)
 
 ```
 #~/dist/core/config.es6
@@ -161,92 +161,139 @@ getConfig: function () {
 - **allowFloatingBox** (opcional): valor booleano que determina si el plugin podrá ser añadido como caja flotante al curso (sin estar dentro de un contenedor). Por defecto es verdadero.
 - **aspectRatioButtonConfig** (opcional) _DEPRECATED_: es un objeto que sirve para configurar el botón que bloquea la relación de aspecto al cambiar el tamaño del plugin. Tiene dos propiedades, una "location" que es un array en el que se va especificando las claves de los distintos antecesores que va a tener en la barra de herramientas (pestaña, acordeón y subacordeón si existiera), y otra "defaultValue" que especifica si tiene que estar activo o no inicialmente (por defecto, no). Esta configuración cambiará a un valor booleano ya que se fijará la localización (["main", "__sortable"]).
 
-
-Después configuraremos la toolbar, esta toolbar es la que nos permite hacer todos los cambios necesarios, en edición, sobre el plugin. Antes de disponernos a generar una toolbar debemos entender de que partes se compone.
-
- * <b>Tabs:</b>  Son cada una de las pestañas que podemos encontrar en la toolbar. Dentro de la pestaña podemos encontrar varios acordeones que son como subpestañas y dentro de los acordeones puede haber sub-acordeones o botones/inputs.
-
- * <b>Accordions:</b> Son cada una de las subcategorias, si se encuentran dentro de una pestaña con acordeones principales, si en cambio se encuentran dentro de otro acordeón son subacordeones.
-
- * <b>Inputs/Buttons:</b> Se encuetran dentro de los acordeones o junto a subacordeones y nos permiten cambiar los parámetros de nuestro plugin.
-
-Un esqueleto posible de la toolbar sería:
+####getToolbar#
+Aquí se configura los botones que queremos que aparezcan en la barra de herramientas. Básicamente se compone de tres partes, pestañas, acordeones y botones (las pestañas por el momento están deshabilitadas ya que sólo puede haber una).
 
 ```
-getToolbar: function(){
-            let toolbar = {
-                main: {
-		__name: “NombrePestaña”,
-		accordions : {
-			Acordeon1:{
-			__name: “NombreDelAcordeon1”,
-			accordions: {
-				subAcordion1: {
-					__name: “subAcordeon1”,
-					buttons: {
-						//AQUI VA LA LISTA DE BOTONES
-					},
-				},
-                                subAcordion2: {
-					__name: “subAcordeon2”,
-					buttons: {
-						AQUI VA LA LISTA DE BOTONES
-					},
-				}
-			},
-			buttons: {
-				//ESTO es otra lista de botones
-			}
-		}
-	},
-	otraTab: {
-		__name: "nombreOtraTab",
-		accordions: {
-		//---
-		},
-                buttons: {
-
-                }
+getToolbar: function () {
+  return {
+    main: {
+      __name: "Main",
+      accordions: {
+        basic: {
+          __name: Dali.i18n.t('BasicVideo.Video'),
+          icon: 'link',
+          buttons: {
+            url: {
+              __name: Dali.i18n.t('BasicVideo.URL'),
+              type: 'text',
+              value: base.getState().url,
+              autoManaged: false
+            },
+            controls: {
+              __name: Dali.i18n.t('BasicVideo.Show_controls'),
+              type: 'checkbox',
+              checked: base.getState().controls,
+              autoManaged: false
+            },
+            autoplay: {
+              __name: Dali.i18n.t('BasicVideo.Autoplay'),
+              type: 'checkbox',
+              checked: base.getState().autoplay,
+              autoManaged: false
+            }
+          }
+        },
+        style: {
+          __name: Dali.i18n.t('BasicVideo.box_style'),
+          icon: 'palette',
+          buttons: {
+            padding: {
+              __name: Dali.i18n.t('BasicVideo.padding'),
+              type: 'number',
+              value: 0,
+              min: 0,
+              units: 'px',
+              max: 100
+            },
+            borderStyle: {
+              __name: Dali.i18n.t('BasicVideo.border_style'),
+              type: 'select',
+              value: 'solid',
+              options: ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset', 'initial', 'inherit']
+            },
+            borderColor: {
+              __name: Dali.i18n.t('BasicVideo.border_color'),
+              type: 'color',
+              value: '#000000'
+            }
+          }
         }
+      }
     }
+  };
 }
 ```
 
-Trás colocar este esqueleto vemos que lo que aporta valor son los inputs/Buttons que son los que nos van a permitir variar los plugins al interactuar con ellos. Podemos usar varios tipos siempre siguiendo esta estructura:
+Como se puede ver, al igual que en ```getConfig``` aquí se devuelve un objeto con toda la estructura. A continuación se explicará su estructura y la de sus descendientes.
+- Este objeto va a tener como propiedades las pestañas (ya hemos dicho antes que de momento sólo puede haber una, que es la pestaña "main"). Obviamente, no puede haber dos pestañas con el mismo nombre
+- Cada pestaña será al mismo tiempo un objeto con dos propiedades, ___name_ (que es una cadena de texto y puede tener el valor que se desee, incluso sacado de los ficheros de traducción) y accordions, que es un diccionario con todos los acordeones que contiene esta pestaña.
+- Cada uno de los acordeones tendrá una clave única por el que se le identificará y una serie de propiedades:
+  - **__name**: nombre que se mostrará en la barra de herramientas.
+  - **icon**: icono que se mostrará (se elegirá de la misma [lista](https://material.io/icons/)).
+  - **buttons**: objeto con todos los botones que contendrá el acordeón.
+  - **accordions**: objeto con los subacordeones que estarán contenidos. Serán iguales en forma excepto por el hecho de que no pueden contener subacordeones a su vez.
+  - **order** (opcional): array que contiene las claves de los botones y subacordeones en el orden en el que se desea que se muestren en la barra de herramientas.
+- Cada uno de los botones será también un objeto con las siguientes propiedades:
+  - **__name**: nombre que se mostrará en la barra de herramientas.
+  - **type**: determinará el tipo de control mostrado en la barra de herramientas. Uno de los siguientes ("colorPicker", "select", "radio", "fancy_radio", "checkbox", "vish_provider", "text", "number", "color", "range").
+  - **options**: las opciones que va a mostrar. Es necesario para "colorPicker", "select", "radio" y "fancy_radio".
+  - **value**: el valor que va a tener. En caso de ser de tipo "checkbox", en vez de **value**, será **checked**.
+  - **units**: las unidades que va a tener, si es que tiene sentido (por ejemplo, "px" o "%").
+  - **min**: valor mínimo que puede tener, si es que tiene sentido (por ejemplo, para un "number" o un "range").
+  - **max**: valor máximo que puede tener, si es que tiene sentido (por ejemplo, para un "number" o un "range").
+  - **step**: cambio mínimo, si es que tiene sentido (por ejemplo, para un "number" o un "range").
+  - **autoManaged**: valor booleano que indica si la actualización del valor es automática o no. En caso de no serlo, cuando cambie el valor se llamará al método ´´´handleToolbar(name, value)´´´ pasando como parámetros la clave del botón y el nuevo valor. Por defecto es verdadero.
 
+####getInitialState#
+Aquí se define el estado que se quiera que tenga el plugin. DALI se encarga de mantener los valores de cada instancia 
 ```
-nombre: { 
-	__name: ‘Nombre visible’,
-	type: ‘tipo’,
-		//--
-		parámetros
-		//--
-	autoManaged: false
+getInitialState: function () {
+  return {
+    url: 'http://nemanjakovacevic.net/wp-content/uploads/2013/07/placeholder.png'
+  };
 }
 ```
 
-Podemos usar los siguientes tipos de Input/Button.
+####handleToolbar(name, value)#
+Como ya se ha dicho antes, cuando se declara que el botón no es **autoManaged** y cambia su valor, este método es invocado recibiendo como parámetros la clave del botón y el nuevo valor. Lo habitual es usarlo para cambiar valores del estado.
+```
+handleToolbar: function (name, value) {
+  base.setState(name, value);
+}
+```
 
- * type: <b>'number',</b> lo usaremos cuando queramos que el valor que necesitamos sea númerico, como puede ser el número de elementos. Podemos darle los siguientes atributos:
-  * value: que será el valor inicial
-  * max: valor máximo que puede alcanzar
-  * max: valor mínimo que puede alcanzar
+####getRenderTemplate(state)#
+Esta es, junto con **getConfig** la otra única función obligatoria (excepto si se configura para que necesite texto, que la genera automáticamente si no existiera).
+El objetivo de este método es devolver una cadena de texto puede hacerse o bien concatenándolas o bien generando los elementos usando _document.createElement()_, asignándole los valores y devolviendo innerHTML (suponiendo que el **flavor** seleccionado sea "plain").
+En función del estado del plugin (recibido como parámetro), se puede devolver una interfaz u otra.
+```
+getRenderTemplate: function (state) {
+  return "<video " + 
+    ((state.controls === "checked") ? " controls " : "") + 
+    ((state.autoplay === "checked") ? " autoplay " : "") + 
+    " style=\"width: 100%; height: 100%; pointer-events: 'none'; z-index:0;\" src=\"" + 
+    state.url + "\" class=\"basicImageClass\"></video>";
+}
+```
 
- * type: <b>'checkbox',</b> lo usaremos para determinar si algo es verdadero o falso, sus parámetros son:
-  * value : que será el valor inicial con el que se presente puede ser unchecked o checked
+####getConfigTemplate(state)#
+Su funcionamiento es el mismo que el de **getRenderTemplate**, solo que la interfaz que genera es para el diálogo de configuración del plugin.
 
- * type: <b>'radio',</b> son ‘radio Buttons’ nos permitirá escoger una opción entre varias posibles sus parámetros posibles son:
-  * value : que será la opción inicial
-  * Options : que es un array en el que irán todas las opciones posibles
+####afterRender(element, state)#
+Se utiliza cuando se quiere volver a pintar la interfaz después de que se haya renderizado el plugin por primera vez. Un ejemplo de ello es querer reposicionar elementos en función del tamaño con el que se han generado (si se intentara antes, no habría acceso al elemento físico del DOM). Recibe como parámetros el propio elemento extraído del DOM y el estado del plugin.
 
- * type: <b>'select',</b> tiene un comportamiento parecido al ‘radio’ pero se escoge entre una lista desplegable
-  * value : que será la opción inicial
-  * Options : que es un array en el que irán todas las opciones posibles
-
- * type: <b>'color',</b> permite elegir un color de manera escrita o mediante una paleta
-  * value : valor inicial en hexadecimal #FFFFFF
-
- * type: <b>'text',</b> permite introducir un texto su parametro es:
-  * value : que será el valor que tenga inicialmente
-
-
+####funciones auxiliares(event, element, parent)#
+Se pueden definir cuantas funciones auxiliares se desee. Si además, se desean utilizar como controladores de eventos de la plantilla de renderizado, entonces recibirán automáticamente el evento lanzado, el elemento que lo disparó y la plantilla completa del plugin. Para que esto funcione correctamente, debe incluirse anteponiendo el prefijo ```$dali$.``` al nombre de la función, incluyendo los paréntesis para invocarla, y sin parámetros (serán ignorados).
+```
+getRenderTemplate: function(state){
+  return "<div><img onClick=\"$dali$.showDiv()\" /></div>";
+},
+showDiv: function(event, element, parent){
+  alert("Hola");
+}
+```
+En este caso, "event" contendría el evento de click con toda la información pertinente, "element" el elemento ```<img>``` extraído del DOM y "parent" el ```<div>```. Un caso de uso es que al hacer click en una parte de la plantilla, por ejemplo, en una caja desplegable, se quiera ocultar o mostrar. En este caso, si localizamos la caja que hemos de desplegar mediante el identificador, debemos hacer uso del "parent" como contexto para limitar la búsqueda, o en caso contrario puede no encontrar el que se esperaba.
+```
+$( "div[id^='bloque']", parent).slideUp( "fast", function() {});
+```
