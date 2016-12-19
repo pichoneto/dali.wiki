@@ -266,7 +266,7 @@ Su funcionamiento es el mismo que el de **getRenderTemplate**, solo que la inter
 Se utiliza cuando se quiere volver a pintar la interfaz después de que se haya renderizado el plugin por primera vez. Un ejemplo de ello es querer reposicionar elementos en función del tamaño con el que se han generado (si se intentara antes, no habría acceso al elemento físico del DOM). Recibe como parámetros el propio elemento extraído del DOM y el estado del plugin.
 
 ####funciones auxiliares(event, element, parent)#
-Se pueden definir cuantas funciones auxiliares se desee. Si además, se desean utilizar como controladores de eventos de la plantilla de renderizado, entonces recibirán automáticamente el evento lanzado, el elemento que lo disparó y la plantilla completa del plugin. Para que esto funcione correctamente, debe incluirse anteponiendo el prefijo ```$dali$.``` al nombre de la función, incluyendo los paréntesis para invocarla, y sin parámetros (serán ignorados).
+Se pueden definir cuantas funciones auxiliares se desee. Si además, se desean utilizar como controladores de eventos de la plantilla de renderizado, entonces recibirán automáticamente el evento lanzado, el elemento que lo disparó y la plantilla completa del plugin. Para que esto funcione correctamente, debe incluirse anteponiendo el prefijo `$dali$.` al nombre de la función, incluyendo los paréntesis para invocarla, y sin parámetros (serán ignorados).
 ```
 getRenderTemplate: function(state){
   return "<div><img onClick=\"$dali$.showDiv()\" /></div>";
