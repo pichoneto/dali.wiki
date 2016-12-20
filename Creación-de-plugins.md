@@ -298,29 +298,30 @@ A continuación se listarán el resto de atributos que pueden definirse para con
 La creación del plugin para el visor no requiere de conocimientos adicionales a los ya vistos, si bien es cierto que las funciones auxiliares toman más relevancia aquí ya que es donde se pueden usar (en el modo edición no se puede interactuar con el interior de los plugins). Sin embargo, como no es obligatorio que un plugin tenga desarrollados ambos modos (por ejemplo, en una imagen no tiene sentido), se permite la inclusión de funciones auxiliares por si se quisiera algún tipo de interacción en la visualización (que abriera un enlace web, por poner un caso).
 
 ###Estructura de dependencias del plugin#
-Las dependencias de un módulo de node habitualmente se definen en un [package.json](https://docs.npmjs.com/files/package.json), un archivo en formato JSON que incluye la versión, el nombre, elementos de configuración y las dependencias entre otras cosas.
+Las dependencias de un módulo de node habitualmente se definen en un [package.json](https://docs.npmjs.com/files/package.json). Este es un archivo en formato JSON que incluye la versión, el nombre, elementos de configuración y las dependencias entre otras cosas.
 
-`{
-	"name": "plugin_name", 	//(Campo obligatorio)
-	"version" : "1.0.0", 	//(Campo obligatorio)
-	"dependencies": {
-		"Nombre de la dependencia": "versión",
-	},
-	config:{
-		"localDependencies":{
-			"nombre": "ruta a la librería"
-		},
-		"aliases": {
-			"nombre de la dependencia": "nombre para exportar"
-		},
-		"css": {
-			"nombre" : "ruta a la hoja de estilos"
-		}
+    {
+			"name": "nombre del plugin", 	        //(campo obligatorio)
+			"version" : "version del plugin", 	//(campo obligatorio)
+			"dependencies": {
+				"nombre de dependencia de npm": "versión del paquete",
+			},
+			config:{
+				"localDependencies":{
+					"nombre": "ruta a la librería"
+				},
+				"aliases": {
+					"nombre de la dependencia": "nombre para exportar"
+				},
+				"css": {
+					"nombre" : "ruta al archivo css"
+				}
+			}
 	}
-}
-`
 
 En un plugin de Dali Editor se permiten tres tipos de dependencias:
--**Dependencia de npm**: se pueden obtener los repositorios de [npm](https://www.npmjs.com), habitualmente son públicas pero pueden ser privadas, son librerías javascript empaquetadas dentro de un repositorio de npm. Dentro del package.json deben estar en el apartado dependencies. Si quiere utilizarse un nombre global para la dependencia utilizada debe utilizarse -> config -> aliases.
--**Dependencia local**: para inyectar directamente una librería de javascript dentro de la aplicación se deben usar las dependencias locales. Dentro del JSON deben estar dentro de -> config -> dependencies.
--**Dependencia de estilos**: son hojas de estilos css. Dentro del JSON deben estar dentro de -> config -> css.
+- **Dependencia de npm**: se pueden obtener los repositorios de [npm](https://www.npmjs.com), habitualmente son públicas pero pueden ser privadas, son librerías javascript empaquetadas dentro de un repositorio de npm. Dentro del package.json deben estar en el apartado dependencies. Si quiere utilizarse un nombre global para la dependencia utilizada debe utilizarse -> config -> aliases.
+
+- **Dependencia local**: para inyectar directamente una librería de javascript dentro de la aplicación se deben usar las dependencias locales. Dentro del JSON deben estar dentro de -> config -> dependencies.
+
+- **Dependencia de estilos**: son hojas de estilos css. Dentro del JSON deben estar dentro de -> config -> css.
