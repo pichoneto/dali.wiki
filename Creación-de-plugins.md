@@ -247,7 +247,21 @@ handleToolbar: function (name, value) {
 
 ####getRenderTemplate(state)#
 Esta es, junto con **getConfig** la otra única función obligatoria (excepto si se configura para que necesite texto, que la genera automáticamente si no existiera).
-El objetivo de este método es devolver una cadena de texto puede hacerse o bien concatenándolas o bien generando los elementos usando _document.createElement()_, asignándole los valores y devolviendo innerHTML (suponiendo que el **flavor** seleccionado sea "plain").
+El objetivo de este método es devolver una cadena de texto puede hacerse o bien concatenándolas o bien generando los elementos usando _document.createElement()_, asignándole los valores y devolviendo innerHTML (suponiendo que el **flavor** seleccionado sea "plain"). Siempre se debe devolver un único elemento raíz y no debe ser una etiqueta con autocierre.
+```
+**INCORRECTO**
+<img />
+<span></span>
+
+**INCORRECTO**
+<img />
+
+**CORRECTO**
+<div>
+  <img />
+  <span></span>
+</div>
+```
 En función del estado del plugin (recibido como parámetro), se puede devolver una interfaz u otra.
 ```
 getRenderTemplate: function (state) {
