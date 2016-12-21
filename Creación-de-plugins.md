@@ -105,14 +105,14 @@ export function BasicImage(base) {
       base.registerExtraFunction(this.imageClick, "click");
     },
     ...
-    imageClick: function (e) {
+    imageClick: function (element) {
       alert("Hola");
     }
   };
 }
 ```
 
-De este modo, la función ```imageClick``` queda registrada para que todos los plugins puedan acceder a ella a través del alias "click".
+De este modo, la función ```imageClick``` queda registrada para que todos los plugins puedan acceder a ella a través del alias "click" y recibe como parámetro el HTML del plugin.
 
 ####getConfig#
 Aquí podremos configurar el plugin. Es prácticamente el único método obligatorio (el resto son más o menos opcionales). Debe devolver un objeto con la configuración:
