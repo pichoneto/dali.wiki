@@ -1,1 +1,1 @@
-Bienvenido a la Wiki de el proyecto Dali.
+Bienvenido a la Wiki del proyecto Dali.
