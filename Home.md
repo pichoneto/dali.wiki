@@ -1,1 +1,1 @@
-Work in progress
+Bienvenido a la Wiki de el proyecto Dali.
